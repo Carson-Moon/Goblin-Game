@@ -22,17 +22,27 @@ public class ServiceLoader : MonoBehaviour
     {
         try
         {
-            Debug.Log("Initializing Unity Services...");
-            await UnityServices.InitializeAsync();
-            Debug.Log("Unity Services initialized.");
-
-            Debug.Log("Signing in...");
-            await AuthenticationService.Instance.SignInAnonymouslyAsync();
-            Debug.Log("Signed in.");
-
-            Debug.Log("Initializing Vivox...");
-            await VivoxService.Instance.InitializeAsync();
-            Debug.Log("Vivox initialized.");
+            if(UnityServices.State is not ServicesInitializationState.Initialized)
+            {
+                Debug.Log("Initializing Unity Services...");
+                await UnityServices.InitializeAsync();
+                Debug.Log("Unity Services initialized.");
+            }
+            
+            if(!AuthenticationService.Instance.IsSignedIn)
+            {
+                Debug.Log("Signing in...");
+                await AuthenticationService.Instance.SignInAnonymouslyAsync();
+                Debug.Log("Signed in.");
+            }
+            
+            if(!VivoxService.Instance.IsLoggedIn)
+            {
+                Debug.Log("Initializing Vivox...");
+                await VivoxService.Instance.InitializeAsync();
+                Debug.Log("Vivox initialized.");
+            }
+            
         }
         catch(Exception e)
         {

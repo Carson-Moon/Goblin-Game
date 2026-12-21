@@ -6,7 +6,7 @@ public class ServerSceneSwitcher : NetworkBehaviour
 {
     public static ServerSceneSwitcher Instance { get; private set; }
 
-    [SerializeField] string gameScene = "GameScene";
+    [SerializeField] NetworkedMapSelection networkedMapSelection;
     [SerializeField] string awardsScene = "AwardsCeremony";
     private string targetScene;
     bool switching = false;
@@ -24,8 +24,9 @@ public class ServerSceneSwitcher : NetworkBehaviour
 
     public void AttemptTransitionToGameScene()
     {
-        targetScene = gameScene;
-        StartTransitionToSceneServerRpc();
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        networkedMapSelection.StartMapSelectionServer(PerformMapSelection);
     }
 
     public void AttemptTransitionToAwardsScene()
@@ -82,9 +83,17 @@ public class ServerSceneSwitcher : NetworkBehaviour
         LoadGameScene();
     }
 
+    private void PerformMapSelection(MapOption option)
+    {
+        targetScene = option.SceneName;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        StartTransitionToSceneServerRpc();
+    }
+
     private void LoadGameScene()
     {
         // NetworkManager.Singleton.SceneManager.LoadScene(targetScene, UnityEngine.SceneManagement.LoadSceneMode.Single);
-        NetworkManager.Singleton.SceneManager.LoadScene(gameScene, UnityEngine.SceneManagement.LoadSceneMode.Single);
+        NetworkManager.Singleton.SceneManager.LoadScene(targetScene, UnityEngine.SceneManagement.LoadSceneMode.Single);
     }
 }
