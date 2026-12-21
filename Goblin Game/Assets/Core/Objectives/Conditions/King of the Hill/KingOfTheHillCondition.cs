@@ -8,6 +8,7 @@ public class KingOfTheHillCondition : ObjectiveCondition
 {
     [SerializeField] KingOfTheHillZone[] zones;
     [SerializeField] float zoneTime;
+    [SerializeField] int pointMultiplier;
     private Dictionary<ulong, float> playerPoints = new();
     private int zoneIndex = 0;
 
@@ -82,6 +83,11 @@ public class KingOfTheHillCondition : ObjectiveCondition
             totalPoints += zone.PointsGathered;
         
         OnPlayerUpdatePointsServerRpc(playerID, totalPoints);
+        if(playerPoints.ContainsKey(playerID))
+            NetworkedPointsManager.Instance.UpdatePlayerPointsServerRpc(NetworkManager.Singleton.LocalClientId, (int)(totalPoints - playerPoints[playerID]) * pointMultiplier);
+        else
+            NetworkedPointsManager.Instance.UpdatePlayerPointsServerRpc(NetworkManager.Singleton.LocalClientId, (int)totalPoints * pointMultiplier);
+
     }
 
     [ServerRpc(RequireOwnership = false)]

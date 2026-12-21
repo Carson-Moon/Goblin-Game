@@ -40,6 +40,7 @@ public class GoblinInitializer : NetworkBehaviour
 
     // UI
     [SerializeField] GameObject playerCanvas;
+    [SerializeField] LocalPlayerPointsDisplay localPointsDisplay;
 
     
 
@@ -68,6 +69,7 @@ public class GoblinInitializer : NetworkBehaviour
             arms.SetActive(false);
 
             playerCanvas.SetActive(false);
+            localPointsDisplay.enabled = false;
         }
     }
 
@@ -98,6 +100,7 @@ public class GoblinInitializer : NetworkBehaviour
             arms.SetActive(true);
 
             playerCanvas.SetActive(true);
+            localPointsDisplay.enabled = true;
         }
         else
         {

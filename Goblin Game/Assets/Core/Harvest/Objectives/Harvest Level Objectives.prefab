@@ -104,6 +104,7 @@ MonoBehaviour:
   - {fileID: 2396109364176114972}
   - {fileID: 8674420576743804635}
   - {fileID: 5612181092006583911}
+  pointsPerRing: 20
 --- !u!1 &1103610464950037388
 GameObject:
   m_ObjectHideFlags: 0
@@ -165,8 +166,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3279147927481622233}
-  - component: {fileID: 5891275135957649164}
   - component: {fileID: 8865106287271510109}
+  - component: {fileID: 5891275135957649164}
   m_Layer: 0
   m_Name: Harvest Level Objectives
   m_TagString: Untagged
@@ -192,18 +193,6 @@ Transform:
   - {fileID: 3920099472377886647}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5891275135957649164
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1123986377721523580}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ea4c236d55d6b547beb98abae71f1d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &8865106287271510109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,7 +205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 2677303922
+  GlobalObjectIdHash: 1523960345
   InScenePlacedSourceGlobalObjectIdHash: 1523960345
   DeferredDespawnTick: 0
   Ownership: 1
@@ -229,6 +218,20 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &5891275135957649164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1123986377721523580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ea4c236d55d6b547beb98abae71f1d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  chosenCollectionIndex: 0
 --- !u!1 &2774757211676008915
 GameObject:
   m_ObjectHideFlags: 0
@@ -280,6 +283,7 @@ MonoBehaviour:
   - {fileID: 6368460151435158945}
   - {fileID: 3596900625580286523}
   zoneTime: 20
+  pointMultiplier: 2
 --- !u!1 &3154895049202083623
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,6 +493,7 @@ MonoBehaviour:
   - {fileID: 7320855527925466617}
   - {fileID: 6262889230496598818}
   - {fileID: 936124815056242265}
+  pointsPerRing: 20
 --- !u!1 &5255916415017158083
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,6 +601,7 @@ MonoBehaviour:
   - {fileID: 6818073835884476469}
   - {fileID: 4915910687927102094}
   zoneTime: 15
+  pointMultiplier: 2
 --- !u!1 &7043602479145093065
 GameObject:
   m_ObjectHideFlags: 0
@@ -647,6 +653,7 @@ MonoBehaviour:
   - {fileID: 3810463062748512857}
   - {fileID: 8780229186521018149}
   zoneTime: 30
+  pointMultiplier: 2
 --- !u!1 &7243747621413350467
 GameObject:
   m_ObjectHideFlags: 0
@@ -748,6 +755,7 @@ MonoBehaviour:
   - {fileID: 2697587432527239262}
   - {fileID: 3540664877933120613}
   - {fileID: 1502190258331866619}
+  pointsPerRing: 20
 --- !u!1 &7781232599117419622
 GameObject:
   m_ObjectHideFlags: 0
@@ -996,6 +1004,7 @@ MonoBehaviour:
   - {fileID: 2063401355536373663}
   - {fileID: 9006024300032611076}
   - {fileID: 8548805215384969963}
+  pointsPerCollectable: 10
 --- !u!1 &9114913519906342728
 GameObject:
   m_ObjectHideFlags: 0

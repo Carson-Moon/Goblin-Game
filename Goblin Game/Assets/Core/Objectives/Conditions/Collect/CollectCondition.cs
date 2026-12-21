@@ -7,6 +7,7 @@ using UnityEngine;
 public class CollectCondition : ObjectiveCondition
 {
     [SerializeField] ObjectiveZone[] collectables;
+    [SerializeField] int pointsPerCollectable;
     private Dictionary<ulong, int> playerPoints = new();
 
 
@@ -51,6 +52,8 @@ public class CollectCondition : ObjectiveCondition
     private void OnLocalPlayerEnteredZone(ObjectiveZone zone)
     {
         OnPlayerEnteredZoneServerRpc(NetworkManager.Singleton.LocalClientId, Array.IndexOf(collectables, zone));
+        NetworkedPointsManager.Instance.UpdatePlayerPointsServerRpc(NetworkManager.Singleton.LocalClientId, pointsPerCollectable);
+
     }
 
     [ServerRpc(RequireOwnership = false)]

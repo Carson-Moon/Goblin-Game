@@ -6,6 +6,7 @@ using UnityEngine;
 public class RaceCondition : ObjectiveCondition
 {
     [SerializeField] ObjectiveZone[] rings;
+    [SerializeField] int pointsPerRing;
     private int ringsReached = 0;
 
     private Dictionary<ulong, int> playerPoints = new();
@@ -73,6 +74,7 @@ public class RaceCondition : ObjectiveCondition
         UpdateConditionUI();
 
         OnPlayerReachedRingServerRpc(NetworkManager.Singleton.LocalClientId, ringsReached);
+        NetworkedPointsManager.Instance.UpdatePlayerPointsServerRpc(NetworkManager.Singleton.LocalClientId, pointsPerRing);
     }
 
     [ServerRpc(RequireOwnership = false)]
