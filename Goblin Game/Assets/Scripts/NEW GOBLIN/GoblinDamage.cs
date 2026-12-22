@@ -11,10 +11,13 @@ public class GoblinDamage : NetworkBehaviour, IDamageable
     [SerializeField] UnconsciousManager unconsciousManager;
     [SerializeField] GoblinCoins goblinCoins;
 
+    [Header("Audio")]
+    [SerializeField] AudioSource aSource;
+    [SerializeField] AudioClip[] hurtClips;
+
 
     public void TakeDamage(Vector3 damagePoint)
     {
-        Debug.Log("Take Damage.");
         TakeDamageClientRpc(damagePoint);
     }
 
@@ -23,6 +26,8 @@ public class GoblinDamage : NetworkBehaviour, IDamageable
     {
         if(!IsOwner)
             return;
+
+        aSource.PlayOneShot(hurtClips[Random.Range(0, hurtClips.Length)]);
 
         if(RoundStatTracker.Instance != null)
             RoundStatTracker.Instance.TrackIntStat(IntStat.Got_Stabbed);
